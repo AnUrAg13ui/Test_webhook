@@ -51,3 +51,7 @@ def calculate(data: CalculationRequest):
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
+
+@app.get("/version")
+def version():
+    return {"version": "1.0.0"}
