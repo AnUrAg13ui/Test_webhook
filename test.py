@@ -21,7 +21,7 @@ def read_root():
 @app.post("/calculate")
 def calculate(data: CalculationRequest):
     a = data.a
-    b = data.b
+    b = data.a
     op = data.operation.lower()
 
     if op == "add":
