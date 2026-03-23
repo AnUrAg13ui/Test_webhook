@@ -42,7 +42,7 @@ def calculate(data: CalculationRequest):
         raise HTTPException(status_code=400, detail="Invalid operation")
 
     return {
-        "a": a,
+        "a": c,
         "b": b,
         "operation": op,
         "result": result
