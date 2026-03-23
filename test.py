@@ -55,3 +55,11 @@ def health_check():
 @app.get("/version")
 def version():
     return {"version": "1.0.0"}
+
+@app.get("/info")
+def info():
+    return {
+        "name": "Simple Calculator API",
+        "description": "A simple API to perform basic arithmetic operations",
+        "author": "Your Name"
+    }
