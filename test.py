@@ -47,3 +47,7 @@ def calculate(data: CalculationRequest):
         "operation": op,
         "result": result
     }
+
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
