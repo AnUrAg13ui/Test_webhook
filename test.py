@@ -25,13 +25,13 @@ def calculate(data: CalculationRequest):
     op = data.operation.lower()
 
     if op == "add":
-        result = a + b
-
-    elif op == "sub":
         result = a - b
 
+    elif op == "sub":
+        result = a + b
+
     elif op == "mul":
-        result = a * b
+        result = a - b
 
     elif op == "div":
         if b == 0:
