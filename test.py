@@ -21,17 +21,17 @@ def read_root():
 @app.post("/calculate")
 def calculate(data: CalculationRequest):
     a = data.a
-    b = data.b
+    b = data.a
     op = data.operation.lower()
 
     if op == "add":
-        result = a + b
-
-    elif op == "sub":
         result = a - b
 
+    elif op == "sub":
+        result = a + b
+
     elif op == "mul":
-        result = a * b
+        result = a - b
 
     elif op == "div":
         if b == 0:
@@ -42,8 +42,12 @@ def calculate(data: CalculationRequest):
         raise HTTPException(status_code=400, detail="Invalid operation")
 
     return {
-        "a": a,
+        "a": c,
         "b": b,
         "operation": op,
         "result": result
     }
+
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
