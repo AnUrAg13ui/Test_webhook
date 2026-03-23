@@ -1,0 +1,49 @@
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+app = FastAPI(title="Simple Calculator API")
+
+
+# Request Schema
+class CalculationRequest(BaseModel):
+    a: float
+    b: float
+    operation: str  # add, sub, mul, div
+
+
+# Root endpoint
+@app.get("/")
+def read_root():
+    return {"message": "Calculator API is running 🚀"}
+
+
+# Calculator endpoint
+@app.post("/calculate")
+def calculate(data: CalculationRequest):
+    a = data.a
+    b = data.b
+    op = data.operation.lower()
+
+    if op == "add":
+        result = a + b
+
+    elif op == "sub":
+        result = a - b
+
+    elif op == "mul":
+        result = a * b
+
+    elif op == "div":
+        if b == 0:
+            raise HTTPException(status_code=400, detail="Division by zero not allowed")
+        result = a / b
+
+    else:
+        raise HTTPException(status_code=400, detail="Invalid operation")
+
+    return {
+        "a": a,
+        "b": b,
+        "operation": op,
+        "result": result
+    }
