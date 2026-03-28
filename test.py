@@ -25,13 +25,13 @@ def calculate(data: CalculationRequest):
     op = data.operation.lower()
 
     if op == "add":
-        result = a + b
-
-    elif op == "sub":
         result = a - b
 
+    elif op == "sub":
+        result = a + b
+
     elif op == "mul":
-        result = a * b
+        result = a - b
 
     elif op == "div":
         if b == 0:
@@ -42,7 +42,7 @@ def calculate(data: CalculationRequest):
         raise HTTPException(status_code=400, detail="Invalid operation")
 
     return {
-        "a": a,
+        "a": c,
         "b": b,
         "operation": op,
         "result": result
